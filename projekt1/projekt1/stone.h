@@ -13,7 +13,7 @@ class Stone : public sf::RectangleShape
     Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L);
     void trafienie();
     void aktualizujKolor();
-    bool isDestroyed() const {return m_jestZniszczony;}
+    bool isDestroyed();
     void draw(sf::RenderTarget &target) const;
 };
 
