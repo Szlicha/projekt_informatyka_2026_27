@@ -5,6 +5,7 @@ Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L){
     m_jestZniszczony = false;
     this->setPosition(startPos);
     this->setSize(rozmiar);
+    setOrigin(rozmiar / 2.f);
     setOutlineThickness(2.f);
     aktualizujKolor();
 }
@@ -40,3 +41,5 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Yellow,      // L = 2
     sf::Color::Blue         // L = 3
 };
+bool Stone::isDestroyed(){
+    return m_jestZniszczony;}
