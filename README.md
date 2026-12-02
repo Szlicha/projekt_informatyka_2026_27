@@ -1,3 +1,4 @@
 # [Projekt informatyka]
-Autor: [Filip Szliszka, również po dodaniu gałęzi z konsoli git]
+Autor: [Filip Szliszka, s208749]
 Laboratorium informatyki 2026/27
+Gra Arkanoid
