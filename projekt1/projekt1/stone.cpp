@@ -5,7 +5,6 @@ Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L){
     m_jestZniszczony = false;
     this->setPosition(startPos);
     this->setSize(rozmiar);
-    setOrigin(rozmiar / 2.f);
     setOutlineThickness(2.f);
     aktualizujKolor();
 }
