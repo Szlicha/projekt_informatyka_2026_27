@@ -51,11 +51,7 @@ for (int i = 0; i < ILOSC_WIERSZY; i++) {
         if(bloki[i].isDestroyed()){
             continue;
         }
-        if(pil1.getYp() + pil1.getRadiusp() > bloki[i].getPosition().y + ROZMIAR_BLOKU_Y/2 || pil1.getYp() + pil1.getRadiusp() < bloki[i].getPosition().y + ROZMIAR_BLOKU_Y/2 || pil1.getXp() + pil1.getRadiusp() > bloki[i].getPosition().x + ROZMIAR_BLOKU_X/2 || pil1.getXp() + pil1.getRadiusp() < bloki[i].getPosition().x + ROZMIAR_BLOKU_X/2){
-            bloki[i].trafienie();
-            if()
-            
-        }
+        
         
         }
         if (pil1.getYp() - pil1.getRadiusp() > HEIGHT) {break;} 
