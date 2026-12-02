@@ -1,0 +1,19 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+#include <array> // Użyjemy std::array zamiast std::vector
+
+class Stone : public sf::RectangleShape
+{
+    private:
+    int m_punktyZycia;
+    bool m_jestZniszczony;
+    sf::RectangleShape shape;
+    static const std::array<sf::Color, 4> m_colorLUT;
+    public:
+    Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L);
+    void trafienie();
+    void aktualizujKolor();
+    bool isDestroyed() const {return m_jestZniszczony;}
+    void draw(sf::RenderTarget &target) const;
+};
+

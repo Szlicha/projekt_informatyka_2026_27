@@ -1,2 +1,1 @@
-C:\Gra_moja_paletka\winlibs-x86_64-posix-seh-gcc-14.2.0-mingw-w64ucrt-12.0.0-r2\mingw64\bin\g++ -c main.cpp -I"C:\Gra_moja_paletka\SFML-3.1.0-windows-gcc-14.2.0-mingw-64-bit\SFML-3.1.0\include"
-C:\Gra_moja_paletka\winlibs-x86_64-posix-seh-gcc-14.2.0-mingw-w64ucrt-12.0.0-r2\mingw64\bin\g++ main.o -o sfml-app -L"C:\Gra_moja_paletka\SFML-3.1.0-windows-gcc-14.2.0-mingw-64-bit\SFML-3.1.0\lib" -lsfml-graphics -lsfml-window -lsfml-system
+C:\Gra_moja_paletka\winlibs-x86_64-posix-seh-gcc-14.2.0-mingw-w64ucrt-12.0.0-r2\mingw64\bin\g++ *.cpp -o sfml-app -I"C:\Gra_moja_paletka\SFML-3.1.0-windows-gcc-14.2.0-mingw-64-bit\SFML-3.1.0\include" -L"C:\Gra_moja_paletka\SFML-3.1.0-windows-gcc-14.2.0-mingw-64-bit\SFML-3.1.0\lib" -lsfml-graphics -lsfml-window -lsfml-system
