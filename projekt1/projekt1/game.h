@@ -5,26 +5,23 @@
 #include "pilka.h"
 #include "stone.h"
 
-class game {
+class Game {
 private:
-    static constexpr float WIDTH = 640.f;
-    static constexpr float HEIGHT = 480.f;
+    static constexpr float WIDTH = 800.f;
+    static constexpr float HEIGHT = 600.f;
     static constexpr int ILOSC_KOLUMN = 6;
     static constexpr int ILOSC_WIERSZY = 7;
     static constexpr float ROZMIAR_BLOKU_Y = 25.f;
     static constexpr float ROZMIAR_BLOKU_X = (WIDTH - (ILOSC_KOLUMN - 1) * 2.f) / ILOSC_KOLUMN;
 
-    sf::RenderWindow m_window;
-    sf::Clock m_deltaClock;
     paletka m_paletka;
     pilka m_pilka;
     std::vector<Stone> m_bloki;
-
-    void processEvents();
-    void update(sf::Time dt);
-    void render();
+    bool m_gameOver = false;
 
 public:
-    game();
-    void run();
+    Game();
+    void update(sf::Time dt);
+    void render(sf::RenderTarget& target);
+    bool isGameOver() const { return m_gameOver; }
 };

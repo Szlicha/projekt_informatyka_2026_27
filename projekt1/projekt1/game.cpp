@@ -1,12 +1,11 @@
-#include "game.h"
+#include "Game.h"
 #include <cmath>
 
-game::game()
-    : m_window(sf::VideoMode({static_cast<unsigned>(WIDTH), static_cast<unsigned>(HEIGHT)}), "Arkanoid test"),
-      m_paletka(10.0f, HEIGHT - 5.f, 100.0f, 10.0f, 10.0f),
-      m_pilka(350.0f, 300.0f, 2.0f, 2.0f, 10.0f) 
+Game::Game()
+    : m_paletka(350.f, HEIGHT - 20.f, 100.f, 10.f, 10.f),
+      m_pilka(400.f, 300.f, 2.f, 2.f, 10.f)
 {
-    m_window.setFramerateLimit(60);
+    m_bloki.reserve(ILOSC_WIERSZY * ILOSC_KOLUMN);
 
     for (int i = 0; i < ILOSC_WIERSZY; i++) {
         float posY = 50.f + i * (ROZMIAR_BLOKU_Y + 2.f);
@@ -23,24 +22,7 @@ game::game()
     }
 }
 
-void game::run() {
-    while (m_window.isOpen()) {
-        sf::Time dt = m_deltaClock.restart();
-        processEvents();
-        update(dt);
-        render();
-    }
-}
-
-void game::processEvents() {
-    while (const std::optional event = m_window.pollEvent()) {
-        if (event->is<sf::Event::Closed>()) {
-            m_window.close();
-        }
-    }
-}
-
-void game::update(sf::Time dt) {
+void Game::update(sf::Time dt) {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
         m_paletka.moveLeft();
     }
@@ -57,7 +39,7 @@ void game::update(sf::Time dt) {
     }
 
     if (m_pilka.getYp() - m_pilka.getRadiusp() > HEIGHT) {
-        m_window.close();
+        m_gameOver = true;
         return;
     }
 
@@ -92,12 +74,10 @@ void game::update(sf::Time dt) {
     }
 }
 
-void game::render() {
-    m_window.clear(sf::Color(20, 20, 30));
-    m_paletka.draw(m_window);
-    m_pilka.draw(m_window);
+void Game::render(sf::RenderTarget& target) {
+    m_paletka.draw(target);
+    m_pilka.draw(target);
     for (size_t i = 0; i < m_bloki.size(); i++) {
-        m_window.draw(m_bloki[i]);
+        target.draw(m_bloki[i]);
     }
-    m_window.display();
 }
