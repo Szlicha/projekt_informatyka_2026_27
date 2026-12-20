@@ -20,6 +20,8 @@ class pilka{
     float getVxp() const {return vx;};
     float getVyp() const{return vy;};
     float getRadiusp() {return radius;};
+    void setPosition_pil(float pn_x, float pn_y);
+    void setVelocity_pil(float vn_x, float vn_y);
     void draw(sf::RenderTarget& target);
 };
 

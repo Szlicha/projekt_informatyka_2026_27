@@ -4,8 +4,11 @@
 #include <vector>
 #include "Game.h"
 #include "gamestate.h"
+#include "paletka.h"
+#include "pilka.h"
+#include "stone.h"
 
-#define MAX_LICZBA_POZIOMOW 3
+#define MAX_LICZBA_POZIOMOW 4
 
 enum class GameState { Menu, Playing, Scores, Exiting };
 
@@ -42,12 +45,16 @@ Menu::Menu(float width, float height) {
 
     t.setFillColor(sf::Color::White);
     t.setStyle(sf::Text::Regular);
-    t.setString("Ostatnie wyniki");
+    t.setString("Wczytaj gre");
     t.setPosition(sf::Vector2f(width / 3.f, height / (MAX_LICZBA_POZIOMOW + 1) * 2.f));
     menu.push_back(t);
 
-    t.setString("Wyjscie");
+    t.setString("Ostatnie wyniki");
     t.setPosition(sf::Vector2f(width / 3.f, height / (MAX_LICZBA_POZIOMOW + 1) * 3.f));
+    menu.push_back(t);
+
+    t.setString("Wyjscie");
+    t.setPosition(sf::Vector2f(width / 3.f, height / (MAX_LICZBA_POZIOMOW + 1) * 4.f));
     menu.push_back(t);
 }
 
@@ -112,10 +119,21 @@ int main() {
                                 if (menu.getSelectedItem() == 0) {
                                     game = Game();
                                     currentState = GameState::Playing;
-                                } else if (menu.getSelectedItem() == 1) {
+                                } 
+                               else if (menu.getSelectedItem() == 1) {
+                                gamestate wczytanie;
+                                if (wczytanie.loadFromFile("saveGame.txt")) {
+                                game = Game();
+                                wczytanie.apply(game.getPaletka(), game.getPilka(), game.getBloki(), game.getBlockSize());
+                                currentState = GameState::Playing;
+                                } else {
+                                std::cerr << "Blad: nie udalo sie wczytac pliku zapisu.\n";
+                                }
+}
+                                else if (menu.getSelectedItem() == 2) {
                                     std::cout << "Najlepsze wyniki..." << std::endl;
                                     currentState = GameState::Scores;
-                                } else if (menu.getSelectedItem() == 2) {
+                                } else if (menu.getSelectedItem() == 3) {
                                     currentState = GameState::Exiting;
                                 }
                             }
@@ -128,6 +146,7 @@ int main() {
                             }
                             else if (keyPressed->scancode == sf::Keyboard::Scancode::P) {
                             gamestate stan = game.parametry();
+                            stan.saveToFile("saveGame.txt");
                             }
                             break;
 

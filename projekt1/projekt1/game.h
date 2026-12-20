@@ -28,4 +28,8 @@ public:
    gamestate parametry() const {
     return gamestate(m_paletka, m_pilka, m_bloki);
 }
+paletka& getPaletka() { return m_paletka; }
+pilka& getPilka() { return m_pilka; }
+std::vector<Stone>& getBloki() { return m_bloki; }
+sf::Vector2f getBlockSize() const { return {ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y}; }
 };

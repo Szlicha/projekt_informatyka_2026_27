@@ -16,6 +16,7 @@ class paletka{
     void moveRight();
     void clampToBounds(float width);
     void draw(sf::RenderTarget& target) const;
+    void setPosition(float n_x, float n_y);
     float getX() const {
         return x;
     }

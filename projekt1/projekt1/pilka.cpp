@@ -8,7 +8,7 @@ pilka::pilka(float px, float py, float pvx, float pvy, float pradius){
     vy = pvy;
     radius = pradius;
     shape.setRadius(radius);
-    shape.setOrigin({radius, radius}); // żeby (x,y) było środkiem
+    shape.setOrigin({radius, radius}); 
     shape.setPosition({x, y});
     shape.setFillColor(sf::Color::White);
 }
@@ -55,4 +55,14 @@ bool pilka::collidePaddle(paletka& p) {
 void pilka::draw(sf::RenderTarget& target){
     target.draw(shape);
 
+}
+
+void pilka::setPosition_pil(float pn_x, float pn_y){
+     x = pn_x;
+     y = pn_y;
+}
+
+void pilka::setVelocity_pil(float vn_x, float vn_y){
+    vx = vn_x;
+    vy = vn_y;
 }

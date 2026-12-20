@@ -35,3 +35,8 @@ void paletka::clampToBounds(float width) {
 void paletka::draw(sf::RenderTarget& target) const{
     target.draw(shape);
 }
+
+void paletka::setPosition(float n_x, float n_y){
+    x = n_x;
+    y = n_y;
+}
