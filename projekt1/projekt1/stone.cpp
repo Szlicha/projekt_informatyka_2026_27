@@ -43,3 +43,7 @@ const std::array<sf::Color, 4> Stone::m_colorLUT = {
 };
 bool Stone::isDestroyed(){
     return m_jestZniszczony;}
+
+int Stone::getHP() const{
+    return m_punktyZycia;
+}
