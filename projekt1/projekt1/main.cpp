@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include "Game.h"
+#include "gamestate.h"
 
 #define MAX_LICZBA_POZIOMOW 3
 
@@ -124,6 +125,9 @@ int main() {
                         case GameState::Scores:
                             if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
                                 currentState = GameState::Menu;
+                            }
+                            else if (keyPressed->scancode == sf::Keyboard::Scancode::P) {
+                            gamestate stan = game.parametry();
                             }
                             break;
 

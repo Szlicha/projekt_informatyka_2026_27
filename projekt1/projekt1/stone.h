@@ -1,6 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include <array> // Użyjemy std::array zamiast std::vector
+#include <array>
 
 class Stone : public sf::RectangleShape
 {
@@ -15,5 +15,6 @@ class Stone : public sf::RectangleShape
     void aktualizujKolor();
     bool isDestroyed();
     void draw(sf::RenderTarget &target) const;
+    int getHP() const;
 };
 

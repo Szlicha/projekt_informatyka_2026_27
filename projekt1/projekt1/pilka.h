@@ -15,10 +15,10 @@ class pilka{
     void bounceY();
     void collideWalls(float width, float height);
     bool collidePaddle(paletka& p);
-    float getXp() {return x;};
-    float getYp() {return y;};
-    float getVxp() {return vx;};
-    float getVyp() {return vy;};
+    float getXp() const {return x;};
+    float getYp() const {return y;};
+    float getVxp() const {return vx;};
+    float getVyp() const{return vy;};
     float getRadiusp() {return radius;};
     void draw(sf::RenderTarget& target);
 };

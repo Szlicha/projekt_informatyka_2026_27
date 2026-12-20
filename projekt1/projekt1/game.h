@@ -4,6 +4,7 @@
 #include "paletka.h"
 #include "pilka.h"
 #include "stone.h"
+#include "gamestate.h"
 
 class Game {
 private:
@@ -24,4 +25,7 @@ public:
     void update(sf::Time dt);
     void render(sf::RenderTarget& target);
     bool isGameOver() const { return m_gameOver; }
+   gamestate parametry() const {
+    return gamestate(m_paletka, m_pilka, m_bloki);
+}
 };

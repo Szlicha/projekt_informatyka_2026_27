@@ -1,4 +1,5 @@
 #include "Game.h"
+#include "gamestate.h"
 #include <cmath>
 
 Game::Game()
@@ -81,3 +82,4 @@ void Game::render(sf::RenderTarget& target) {
         target.draw(m_bloki[i]);
     }
 }
+

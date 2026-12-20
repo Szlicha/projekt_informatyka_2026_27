@@ -16,10 +16,10 @@ class paletka{
     void moveRight();
     void clampToBounds(float width);
     void draw(sf::RenderTarget& target) const;
-    float getX() {
+    float getX() const {
         return x;
     }
-    float getY(){
+    float getY() const {
         return y;
     }
     float getSzerokosc(){
