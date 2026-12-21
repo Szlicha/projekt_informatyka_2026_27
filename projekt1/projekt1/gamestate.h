@@ -5,7 +5,7 @@
 #include "pilka.h"
 #include "stone.h"
 
-struct BlockData {
+struct BlockData {//struktura opisująca własności bloku
  float x, y;
  int hp;
 };
@@ -17,9 +17,9 @@ class gamestate{
     sf::Vector2f ballVelocity; 
     std::vector<BlockData> blocks;
     public:
-    gamestate(const paletka&, const pilka&, const std::vector<Stone>&);
-    bool saveToFile(const std::string& filename);
+    gamestate(const paletka&, const pilka&, const std::vector<Stone>&);//konstruktor
+    bool saveToFile(const std::string& filename);//funkcja zapisująca stan gry
     gamestate() = default;
-    bool loadFromFile(const std::string& filename);
-    void apply(paletka& p, pilka& pi, std::vector<Stone>& st, sf::Vector2f blockSize) const;
+    bool loadFromFile(const std::string& filename);//funkcja wczytująca stan gry
+    void apply(paletka& p, pilka& pi, std::vector<Stone>& st, sf::Vector2f blockSize) const;//funkcja ustawiająca pobrane parametry z pliku dla rzeczywistych obiektów
 };

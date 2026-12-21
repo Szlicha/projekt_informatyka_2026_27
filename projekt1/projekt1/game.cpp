@@ -6,7 +6,7 @@ Game::Game()
     : m_paletka(350.f, HEIGHT - 20.f, 100.f, 10.f, 10.f),
       m_pilka(400.f, 300.f, 2.f, 2.f, 10.f)
 {
-    m_bloki.reserve(ILOSC_WIERSZY * ILOSC_KOLUMN);
+    m_bloki.reserve(ILOSC_WIERSZY * ILOSC_KOLUMN);//zajęcie miejsca dla konkretnej ilości bloczków
 
     for (int i = 0; i < ILOSC_WIERSZY; i++) {
         float posY = 50.f + i * (ROZMIAR_BLOKU_Y + 2.f);
@@ -23,7 +23,7 @@ Game::Game()
     }
 }
 
-void Game::update(sf::Time dt) {
+void Game::update(sf::Time dt) {//sterowanie paletką w lewo oraz prawo
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) {
         m_paletka.moveLeft();
     }
@@ -52,7 +52,7 @@ void Game::update(sf::Time dt) {
         if (m_bloki[i].isDestroyed()) {
             continue;
         }
-
+        //obsługa kolizji między piłką, a blokami
         float poz_wys = std::abs(m_pilka.getYp() - m_bloki[i].getPosition().y);
         float poz_bok = std::abs(m_pilka.getXp() - m_bloki[i].getPosition().x);
 
@@ -74,7 +74,7 @@ void Game::update(sf::Time dt) {
         }
     }
 }
-
+//pętla dla wyświetlania bloków
 void Game::render(sf::RenderTarget& target) {
     m_paletka.draw(target);
     m_pilka.draw(target);

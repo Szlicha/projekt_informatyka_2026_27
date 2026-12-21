@@ -14,7 +14,6 @@ gamestate::gamestate(const paletka& p, const pilka& pi, const std::vector<Stone>
 };
 
 bool gamestate::saveToFile(const std::string& filename){
-// Wewnątrz GameState::saveToFile...
 std::ofstream file(filename);
 if (!file.is_open()) return false;
 // Zapis Paletki
@@ -56,7 +55,7 @@ bool gamestate::loadFromFile(const std::string& filename) {
     return true;
 }
 
-void gamestate::apply(paletka& p, pilka& pi, std::vector<Stone>& st, sf::Vector2f blockSize) const {
+void gamestate::apply(paletka& p, pilka& pi, std::vector<Stone>& st, sf::Vector2f blockSize) const {//ustawienie odczytanych parametrów dla rzeczywistych obiektów
     p.setPosition(paddlePosition.x, paddlePosition.y);
     pi.setPosition_pil(ballPosition.x, ballPosition.y);
     pi.setVelocity_pil(ballVelocity.x, ballVelocity.y);

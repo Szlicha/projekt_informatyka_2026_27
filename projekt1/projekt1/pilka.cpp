@@ -45,7 +45,7 @@ bool pilka::collidePaddle(paletka& p) {
     if (vy > 0 &&
         x + radius >= pLeft && x - radius <= pRight &&
         y + radius >= pTop  && y - radius <= pBottom) {
-        y = pTop - radius; // wypycha piłkę nad paletkę, żeby się nie zaklinowała
+        y = pTop - radius; // 
         return true;
     }
     return false;
@@ -57,7 +57,7 @@ void pilka::draw(sf::RenderTarget& target){
 
 }
 
-void pilka::setPosition_pil(float pn_x, float pn_y){
+void pilka::setPosition_pil(float pn_x, float pn_y){//opis w pliku nagłówkowym
      x = pn_x;
      y = pn_y;
 }

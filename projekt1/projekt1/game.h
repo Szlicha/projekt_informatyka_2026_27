@@ -28,7 +28,7 @@ public:
    gamestate parametry() const {
     return gamestate(m_paletka, m_pilka, m_bloki);
 }
-paletka& getPaletka() { return m_paletka; }
+paletka& getPaletka() { return m_paletka; } //gettery na potrzeby metody apply w main.cpp
 pilka& getPilka() { return m_pilka; }
 std::vector<Stone>& getBloki() { return m_bloki; }
 sf::Vector2f getBlockSize() const { return {ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y}; }

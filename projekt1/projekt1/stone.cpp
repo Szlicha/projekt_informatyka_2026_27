@@ -35,7 +35,7 @@ void Stone::draw(sf::RenderTarget &target) const {
     }
 }
 
-const std::array<sf::Color, 4> Stone::m_colorLUT = {
+const std::array<sf::Color, 4> Stone::m_colorLUT = {//różne kolory dla różnych poziomów wytrzymałości
     sf::Color::Transparent, // L = 0
     sf::Color::Red,         // L = 1
     sf::Color::Yellow,      // L = 2
