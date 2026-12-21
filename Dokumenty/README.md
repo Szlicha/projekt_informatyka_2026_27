@@ -1,4 +1,4 @@
-# [Projekt informatyka]
+# Gra Arkanoid
 Autor: [Filip Szliszka, s208749]
 Laboratorium informatyki 2026/27
 Gra Arkanoid:
