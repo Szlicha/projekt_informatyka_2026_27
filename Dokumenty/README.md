@@ -18,6 +18,6 @@ Po uruchomieniu gry użytkownik może sterować paletką za pomocą klawiszy `A`
 Podczas rozgrywki użytkownik może zapisać obecny stan gry poprzez naciśnięcie klawisza `P`. Po wykonaniu zapisu w konsoli wyświetli się odpowiedni komunikat. Stan gry można wczytać za pomocą opcji „Wczytaj gre” w menu głównym.
 Pamięć gry może przechowywać tylko jeden zapis naraz!
 
-# Dziękuję za grę :)
+# Dziękuję za rozgrywkę :)
 
 
