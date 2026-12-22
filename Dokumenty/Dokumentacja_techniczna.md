@@ -86,7 +86,7 @@ Składa się z 4 pól prywatnych: sf::Vector2f paddlePosition, sf::Vector2f ball
 
 ## main.cpp
 
-Plik main.cpp zbiera w sobie wszystkie klasy zewnętrzne poprzez klasę Game. W pliku main.cpp main zdefiniowane są stany programu GameState: Menu, Playing, Pause, Exiting. W main.cpp zdefiniowana jest również klasa Menu obsługującą ekran startowy z opcjami: Nowa gra, Wczytaj gre oraz Wyjscie. Funkcja main tworzy okno gry o wymiarach 800x600 pikseli z ograniczeniem do 120 klatek na sekundę, inicjalizuje obiekty Menu oraz Game i uruchamia główną pętlę programu.
+Plik main.cpp zbiera w sobie klasy zewnętrzne poprzez klasę Game, do pliku main.cpp zaimportowana jest również klasa gamestate. W pliku main.cpp main zdefiniowane są stany programu GameState: Menu, Playing, Pause, Exiting. W main.cpp zdefiniowana jest również klasa Menu obsługującą ekran startowy z opcjami: Nowa gra, Wczytaj gre oraz Wyjscie. Funkcja main tworzy okno gry o wymiarach 800x600 pikseli z ograniczeniem do 120 klatek na sekundę, inicjalizuje obiekty Menu oraz Game i uruchamia główną pętlę programu.
 
 W momencie, gdy currentState =
 
