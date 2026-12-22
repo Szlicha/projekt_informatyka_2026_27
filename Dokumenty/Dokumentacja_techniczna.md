@@ -90,7 +90,7 @@ Plik main.cpp zbiera w sobie klasy zewnętrzne poprzez klasę Game, do pliku mai
 
 W momencie, gdy currentState =
 
-- GameState:::Playing - gra wywołuje metodę klasy Game "game.update()", co powoduje uruchomienie logiki gry i rozpoczęcie rozgrywki. Podczas, gdy ten stan jest aktywny, można zamienić stan na stan pauzy, poprzez wciśnięcie klawisza I. Można również zainicjować zapisanie stanu gry poprzez wciśnięcie klawisza P.
+- GameState:::Playing - gra wywołuje metodę klasy Game "game.update()", co powoduje uruchomienie logiki gry i rozpoczęcie rozgrywki. Podczas, gdy ten stan jest aktywny, można zamienić stan na stan pauzy, poprzez wciśnięcie klawisza I. Można również zainicjować zapisanie stanu gry poprzez wciśnięcie klawisza P, co wywołuje metodę saveToFile().
 - GameState:::Pause - podczas, gdy ten stan jest aktywny, poprzez wciśnięcie klawisza O, można wznowić rozgrywkę, przywracając stan gry do stanu Playing.
 - GameState:::Menu - podczas, gdy ten stan jest aktywny możliwa jest nawigacja po menu głównym gry.
 - GameState:::Exiting - po wybraniu tego stanu, program się zamyka.
